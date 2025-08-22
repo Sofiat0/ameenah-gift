@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday ameenah 🎉</title>
+</head>
+<style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      color: #fff;
+      text-align: center;
+      overflow-x: hidden;
+      background: url("photo.jpg") no-repeat center center/cover;
+      position: relative;
+    }
+
+    /* Overlay so text is visible on image */
+    body::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0,0,0,0.45);
+      z-index: -1;
+    }
+
+    h1 {
+      font-size: 3.2em;
+      margin-top: 25px;
+      color: #ffddf4;
+      text-shadow: 0 0 15px #ff73d9, 0 0 25px #ff4dd2;
+      animation: glow 2s ease-in-out infinite alternate;
+    }
+
+    @keyframes glow {
+      from { text-shadow: 0 0 10px #ff99ff, 0 0 20px #ff4dd2; }
+      to { text-shadow: 0 0 20px #ffb6f2, 0 0 40px #ff4dd2; }
+    }
+
+    video {
+      width: 80%;
+      max-width: 600px;
+      margin: 25px auto;
+      border-radius: 20px;
+      border: 4px solid #fff;
+      box-shadow: 0 6px 25px rgba(255, 192, 203, 0.7);
+    }
+
+    .letter {
+      background: rgba(255, 255, 255, 0.85);
+      color: #333;
+      margin: 40px auto;
+      padding: 30px;
+      max-width: 850px;
+      border-radius: 20px;
+      box-shadow: 0 4px 25px rgba(0,0,0,0.3);
+      text-align: left;
+      font-size: 1.1em;
+      line-height: 1.7;
+      white-space: pre-wrap;
+      overflow-y: auto;
+      max-height: 500px;
+    }
+
+    .signature {
+      margin-top: 20px;
+      font-style: italic;
+      text-align: right;
+      color: #444;
+    }
+
+    /* Floating hearts + sparkles */
+    .heart, .sparkle {
+      position: fixed;
+      bottom: -10px;
+      animation: floatUp 8s infinite ease-in;
+      opacity: 0.8;
+    }
+    .heart { font-size: 24px; color: #ff4d6d; }
+    .sparkle { font-size: 18px; color: #ffe066; }
+
+    @keyframes floatUp {
+      0% { transform: translateY(0) scale(1); opacity: 1; }
+      100% { transform: translateY(-900px) scale(1.5); opacity: 0; }
+    }
+  </style>
+
+<body>
+    <h1>🎉 Happy  Birthday  my short granny 🤍✨</h1>
+
+    <!-- Replace with your video file or YouTube embed -->
+    <video controls autoplay loop>
+      <source src="vgift.mp4" type="video/mp4">
+      Your browser does not support the video tag.
+    </video>
+  
+    <div class="letter" id="letter"></div>
+    <p class="signature">— From me to you 💙</p>
+  
+    <!-- Floating hearts and sparkles -->
+    <script>
+      function createHeart() {
+        const heart = document.createElement("div");
+        heart.className = "heart";
+        heart.style.left = Math.random() * window.innerWidth + "px";
+        heart.innerHTML = "❤️";
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 8000);
+      }
+  
+      function createSparkle() {
+        const sparkle = document.createElement("div");
+        sparkle.className = "sparkle";
+        sparkle.style.left = Math.random() * window.innerWidth + "px";
+        sparkle.innerHTML = "✨";
+        document.body.appendChild(sparkle);
+        setTimeout(() => sparkle.remove(), 8000);
+      }
+  
+      setInterval(createHeart, 700);
+      setInterval(createSparkle, 1200);
+  
+      // Typewriter Effect for Letter
+      const text = `Happy birthday my granny
+  
+  Happy  birthday  ameenah
+ Happy birthday ameenah! Wishing you long life, prosperity, more wisdom, and endless blessings.
+I still remember when we first started talking on TikTok and then found out we were going to the same uni. From the start, I felt like we just had a connection. At first, we were so shy just saying “hi” and nothing more but later, we just clicked, like we’d known each other for years.
+Since then, you’ve been such a great friend to me. I really appreciate you for always being there, always checking up on me, always making me laugh.  And always feeding me too , sometimes 🤣🤣Even though  we are always arguing about who is taller , you’re short (yes, you’re still short 😅), I’ll forever call you my short granny.
+So today, I just want to say thank you for being you. Enjoy your day to the fullest. Love you more ❤. And don’t worry  your gift is coming once we’re back in school,  don’t  worry I will buy you bobo . This letter is only the beginning.
+  Once again, Happy Birthday 🤍✨ 
+  May today and always remind you of how loved, special, and treasured you truly are.`;
+  
+      let i = 0;
+      function typeWriter() {
+        if (i < text.length) {
+          document.getElementById("letter").innerHTML += text.charAt(i);
+          i++;
+          setTimeout(typeWriter, 45); // speed
+        }
+      }
+      window.onload = typeWriter;
+    </script>
+  
+</body>
+</html>
